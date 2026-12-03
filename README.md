@@ -1,19 +1,27 @@
 # Instagram Growth Assistant
 
-A compliant toolkit for planning and measuring organic growth for **@premiumcoalandfirewood**.
+A compliant content-planning and account-metrics dashboard for **@premiumcoalandfirewood**.
 
-## What it does
-- Creates a weekly content plan for feed posts and Reels.
-- Generates caption and hashtag drafts from your product/service details.
-- Tracks follower count, reach, profile visits and engagement when Meta API permissions provide those metrics.
-- Keeps publishing under your control; no fake followers, follow/unfollow bots, scraping, spam, or password collection.
+## Features
+- Weekly content plan for feed posts, Stories and Reels.
+- Live Instagram profile metrics from Meta's official Graph API when connected.
+- Clear connection status; no sample/demo account metrics are shown.
+- Publishing remains under your control. No fake followers, follow/unfollow bots, scraping, spam, or password collection.
 
 ## Requirements
-- Python 3.10+
-- A Meta developer app and an Instagram Professional account (Business or Creator) for API analytics/publishing.
-- The required Instagram Graph API permissions and a valid access token. API access and metrics vary by account type, permissions and Meta review status.
+- An Instagram Professional account (Business or Creator).
+- A Meta developer app configured for the Instagram Graph API.
+- An Instagram professional account ID and valid access token with required permissions. Available fields depend on Meta API access and permissions.
 
-## Quick start
+## Configure on Render
+Open the Render service's Environment settings and add:
+- `IG_USER_ID`: the Instagram professional account ID.
+- `META_ACCESS_TOKEN`: a valid access token for that account.
+- `GRAPH_API_VERSION`: optional; defaults to `v23.0`.
+
+Save the variables and allow Render to redeploy. Keep the token secret: never put it in GitHub, source code, screenshots, or chat messages. Rotate it immediately if exposed.
+
+## Local development
 ```bash
 python -m venv .venv
 source .venv/bin/activate
@@ -21,15 +29,9 @@ pip install -r requirements.txt
 cp .env.example .env
 python app.py
 ```
-Open http://127.0.0.1:5000.
-
-The dashboard works in demo mode without credentials. Add Meta credentials to `.env` only when you have configured the official Meta API. Never commit real tokens or passwords.
-
-## Configuration
-See `.env.example`. Set `IG_USER_ID`, `META_ACCESS_TOKEN`, and optionally `GRAPH_API_VERSION`. Use a long-lived token with only the permissions your Meta app has been approved for.
 
 ## Important
-This project supports authentic, policy-compliant audience growth. It does not promise a follower count or automate engagement. Review every post before publishing. Meta API capabilities and eligibility can change; consult the official [Instagram Platform documentation](https://developers.facebook.com/docs/instagram-platform/).
+The dashboard currently reads profile username, follower count and media count. It does not yet publish posts or retrieve every Insights metric. Meta API access requires the correct app configuration, account connection and permissions. Review every post before publishing. See the official [Instagram Platform documentation](https://developers.facebook.com/docs/instagram-platform/).
 
 ## License
 MIT
